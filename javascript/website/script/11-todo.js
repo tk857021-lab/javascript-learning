@@ -1,12 +1,5 @@
 const todolist = [
-  {
-    name: "make food",
-    dueDate: "29,09,4566",
-  },
-  {
-    name: "do coding",
-    dueDate: "30,03,1009",
-  },
+ 
 ];
 
 renderTodoList();
@@ -34,7 +27,7 @@ function addTodo() {
 
   const dueinputElement = document.querySelector(".js-todo-input-dueDate");
   const dueDate = dueinputElement.value;
-  console.log(name);
+ 
   todolist.push({
     name,
     dueDate,
