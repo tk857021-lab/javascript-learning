@@ -15,7 +15,7 @@ arrays-loops
 
 
 <script>
-  /*
+ 
   const myArray= [10,20,30];
   console.log(myArray);
   myArray[0];
@@ -30,12 +30,9 @@ arrays-loops
   console.log(Array.isArray( [1,2]));
   console.log(myArray.length)
 
- */
-
- /*
- let i=1;
- while (i <=5 ){
-  console.log(i);
+ let it=1;
+ while (it <=5 ){
+  console.log(it);
   i=i+1;
  }
  
@@ -50,9 +47,7 @@ arrays-loops
   rendomNum=Math.random();
  }
  console.log(rendomNum);
- */
-
- /*
+ 
 
  const todolist=[
   'make',
@@ -65,7 +60,7 @@ arrays-loops
   console.log(valuE);
  }
 
- */
+ 
 
 
  const nums=[1,2,3];
@@ -87,6 +82,133 @@ arrays-loops
   numsDoubled.push(num*2);
  }
  console.log(numsDoubled)
+
+const arrey1=[1,2,3];
+//const arrey2=arrey1;
+const arrey2=arrey1.slice();
+arrey2.push(4);
+console.log(arrey1);
+console.log(arrey2);
+
+const [firstValue, secondValue]= [3,2,1];
+for (let i=1;i<=10;i++){
+
+  if(i % 3===0){
+    continue;
+  }
+  console.log(i);
+  if(i===8){
+    break;
+  }
+}
+
+let i=1;
+while(i <= 10){
+ if(i % 2===0){
+  i++  
+  continue;
+  }
+  console.log(i);
+  i++
+}
+function search(arr){
+
+for (let i=0;i<arr.length;i++){
+  const item=arr[i];
+  console.log(item);
+  if (item ==='search'){
+    console.log('found');
+    return;
+  }
+  
+} 
+console.log('not found');
+}
+search(['hello','world','search','good']);
+
+function search(arr) {
+  for (let i = 0; i < arr.length; i++) { // Start at 0, not 1
+    const item = arr[i];
+    console.log(item);
+    
+    if (item === 'search') {
+      console.log('found');
+      return; // Stop the function immediately once found
+    }
+  }
+  
+  // This only runs if the loop finishes without finding anything
+  console.log('not found');
+}
+
+search(['hello', 'world', 'search', 'good']);
+search(['hello', 'world',  'good']);
+
+function wordfound(arr,word) {
+  for (let i = 0; i < arr.length; i++) { // Start at 0, not 1
+    const item = arr[i];
+    console.log(item);
+    
+    if (item === `${word}`) {
+      console.log('found');
+      return; // Stop the function immediately once found
+    }
+  }
+  
+  // This only runs if the loop finishes without finding anything
+  console.log('not found');
+}
+wordfound(['hello', 'world', 'search', 'good'],'search');
+
+
+function wordremove(arr,word) {
+  let result=[];
+  let removeCount=0;
+  for (let i = 0; i < arr.length; i++) { // Start at 0, not 1
+    let item = arr[i].slice();
+    
+    
+    if (item === word && removeCount <2) {
+      removeCount++
+      continue; // Stop the function immediately once found
+    }
+    
+    result.push(item);
+  }
+  console.log(arr);
+  // This only runs if the loop finishes without finding anything
+  return result.reverse();
+}
+
+console.log(wordremove(['egg','egg','hello', 'world','egg', 'food', ],'egg'));
+
+
+  
+for (let i=1;i<=10;i++){
+
+  if(i % 3===0){
+    console.log('buzzwork');
+    continue;
+
+  }
+  console.log(i);
+  
+}
+
+function removedup(arr) {
+  let unique = [];
+  for (let i = 0; i < arr.length; i++) {
+    if (!unique.includes(arr[i])) {
+      unique.push(arr[i]);
+    }
+  }
+  return unique;
+}
+
+// Wrap the items in square brackets []
+console.log(removedup(['food', 'food', 'egg', 'egg'])); 
+// Output: ['food', 'egg']
+console.log(removedup(['food', 'food', 'egg', 'egg','eat','eat','eat']))
 </script>
 </body>
 </html>
