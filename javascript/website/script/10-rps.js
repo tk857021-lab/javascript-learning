@@ -68,10 +68,7 @@
            <img src="image/${computerMove}-emoji.png" class="move-icons">
            Computer picked`;
 
-        alert(
-          `You picked ${playerMove}. Computer picked ${computerMove}. ${result}
-          wins: ${score.wins} losses: ${score.losses} ties: ${score.ties} `,
-        );
+     
       }
 
       function updateScoreElement(){
