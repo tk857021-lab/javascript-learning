@@ -7,11 +7,13 @@ todo list
 <link rel="stylesheet" href="css/todo.css">
 </head>
 <body>
+ <p>todo list</p>
+ <div class="todo-input-grid">
+  <input type="text" placeholder="name todo"  class="js-todo-input name-input">
+  <input type="date" class="js-todo-input-dueDate due-input">
+  <button class="js-add add-css" onclick="addTodo()">add</button>
+  </div>
 
-  <p>todo list</p>
-  <input type="text" placeholder="name todo"  class="js-todo-input">
-  <input type="date" class="js-todo-input-dueDate">
-  <button class="js-add" onclick="addTodo()">add</button>
   <div class="js-todo-show todo-grid"></div>
 
 
