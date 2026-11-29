@@ -1,6 +1,4 @@
-const todolist = [
- 
-];
+let todolist = JSON.parse(localStorage.getItem("todolist"))||[];
 
 renderTodoList();
 
@@ -19,6 +17,8 @@ function renderTodoList() {
   }
 
   document.querySelector(".js-todo-show").innerHTML = todoListHTML;
+  
+  localStorage.setItem("todolist", JSON.stringify(todolist));
 }
 
 function addTodo() {
@@ -36,4 +36,5 @@ function addTodo() {
   inputElement.value = "";
   dueinputElement.value = "";
   renderTodoList();
+  localStorage.setItem("todolist", JSON.stringify(todolist));
 }
