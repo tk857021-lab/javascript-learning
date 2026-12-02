@@ -4,7 +4,7 @@ renderTodoList()
 
 function renderTodoList() {
   let todoListHTML = "";
-  todolist.forEach(function (todoObject, index) {
+  todolist.forEach( (todoObject, index) => {
 
      const { name, dueDate } = todoObject;
     const html = `

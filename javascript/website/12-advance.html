@@ -20,6 +20,7 @@ app
    <button class="btn-add-title" onclick="addTitle()">add title</button>
    <button class="btn-add-title" onclick="removeTitle()">remove title</button>
 <script>
+  /*
  function removeTitle() {
   document.title = 'app';
   counter--;
@@ -81,8 +82,8 @@ setInterval(function(){
   console.log('interval');
 }, 6000);
 console.log('next line');
-
-['make dinner', 'wash dishes', 'do laundry'].forEach(function(value,index){
+*/
+['make dinner', 'wash dishes', 'do laundry'].forEach((value,index) =>{
   if (value === 'wash dishes'){
     return;
   }
@@ -99,6 +100,32 @@ function runTwice(parameters){
 }
 runTwice(add);
 runTwice(() => console.log('hello'));
+
+
+ const regularFunction = function(parameters,parameters2){ 
+  console.log('hello');
+  return 5;
+};
+
+const arrowFunction = (parameters,parameters2) => {
+  console.log('hello');
+  return 5;
+};
+
+arrowFunction();
+
+const parameter = parme => {
+ console.log(parme+1);
+};
+
+parameter(5);
+
+const oneLine = () => {
+  return 2+3;
+};
+
+console.log(oneLine());
+
 </script>
 </body>
 </html>
