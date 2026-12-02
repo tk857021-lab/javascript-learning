@@ -27,6 +27,15 @@ setInterval(function(){
   console.log('interval');
 }, 6000);
 console.log('next line');
+
+['make dinner', 'wash dishes', 'do laundry'].forEach(function(value,index){
+  if (value === 'wash dishes'){
+    return;
+  }
+  console.log(`${index}: ${value}`);
+});
+
+
 </script>
 </body>
 </html>
