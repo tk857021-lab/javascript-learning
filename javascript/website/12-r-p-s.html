@@ -7,15 +7,15 @@
   </head>
   <body>
     <p class="title-rps">rock paper scissors</p>
-    <button onclick="playGame('rock')" class="move-button">
+    <button class="move-button js-rock-button">
       <img src="image/rock-emoji.png" alt="rock" class="move-icons">
     </button>
 
-    <button onclick="playGame('paper')" class="move-button">
+    <button  class="move-button js-paper-button">
       <img src="image/paper-emoji.png" alt="papar" class="move-icons">
     </button>
 
-    <button onclick="playGame('scissors')" class="move-button">
+    <button class="move-button js-scissors-button">
       <img src="image/scissors-emoji.png" alt="scissors" class="move-icons">
     </button>
 
@@ -24,22 +24,12 @@
     <p class="js-score"></p>
 
     <button
-      onclick="
-        score.wins = 0;
-        score.losses = 0;
-        score.ties = 0;
-        localStorage.removeItem('score');
-        updateScoreElement();
-        alert(
-          `wins: ${score.wins} losses: ${score.losses} ties: ${score.ties}`,
-        );
-      " 
-      class="reset-score-button"
+      class="reset-score-button js-reset-score-button"
     >
       restart score
     </button>
 
-    <button class="auto-play-button" onclick="autoPlay()">auto play</button>
+    <button class="auto-play-button js-auto-play-button">auto play</button>
     <script src="script/12-rps.js">
     </script>
   </body>

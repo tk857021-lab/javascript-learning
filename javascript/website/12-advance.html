@@ -5,21 +5,29 @@
 app
 </title>
 <style>
-
-
-
 </style>
 </head>
 <body>
 
-  <button class="btn-start" onclick="startTimer()">start</button>
+  <button onclick="" class="btn-click">click</button>
 
-  <button class="btn-add-to-cart" onclick="addToCart()">add to cart</button>
-   <p class="js-cart-added"></p>
 
-   <button class="btn-add-title" onclick="addTitle()">add title</button>
-   <button class="btn-add-title" onclick="removeTitle()">remove title</button>
-<script>
+  <script>
+   const btnElement =  document.querySelector('.btn-click');
+
+   const eventlistener = () => {
+    console.log('clicked');
+   };
+
+   btnElement.addEventListener('click', eventlistener);
+
+   
+
+   btnElement.removeEventListener('click', eventlistener);
+
+   btnElement.addEventListener('click', () => {
+    console.log('click');
+   });
   /*
  function removeTitle() {
   document.title = 'app';
@@ -82,7 +90,7 @@ setInterval(function(){
   console.log('interval');
 }, 6000);
 console.log('next line');
-*/
+
 ['make dinner', 'wash dishes', 'do laundry'].forEach((value,index) =>{
   if (value === 'wash dishes'){
     return;
@@ -125,6 +133,15 @@ const oneLine = () => {
 };
 
 console.log(oneLine());
+
+
+const object={
+  method(){
+  }
+}
+
+*/
+
 
 </script>
 </body>
