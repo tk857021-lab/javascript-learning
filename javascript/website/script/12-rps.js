@@ -45,6 +45,18 @@
         } 
       }); 
 
+      document.body.addEventListener('keydown', (event) => {
+        if (event.key === 'a') {
+          autoPlay(); 
+        }
+      });
+
+      document.body.addEventListener('keydown', (event) => {
+        if (event.key === 'Backspace') {
+          resetScore(); 
+        }
+      });
+
       function playGame(playerMove) {
         const computerMove = PickComputerMove();
         let result = "";
