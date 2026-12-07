@@ -41,14 +41,15 @@ products.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart js-added-to-cart-${product.id}">
             <img src="images/icons/checkmark.png">
             Added
           </div>
 
           <button class="add-to-cart-button button-primary js-add-to-cart-button" 
           data-product-id="${product.id}"
-          data-product-name="${product.name}">
+          data-product-name="${product.name}"
+          onclick="showAddedMessage()">
             Add to Cart
           </button>
         </div>`;
@@ -56,6 +57,7 @@ products.forEach((product) => {
 console.log(productHTML);
 
 document.querySelector(".js-products-grid").innerHTML = productHTML;
+
 
 document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
   button.addEventListener("click", () => {
@@ -88,10 +90,32 @@ document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
     cart.forEach((item) => {
       cartQuantity += item.quantity;
     });
-
+    
+    
     document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
-
+   
+    showAddedMessage(productId); 
     console.log(cart);
     console.log(cartQuantity);
   });
 });
+
+const addedMessageTimeouts = {};
+
+function showAddedMessage(productId) {
+  const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
+  addedMessage.style.opacity = '1';
+
+  // Cancel this product's previous timer if it is still running
+  const previousTimeoutId = addedMessageTimeouts[productId];
+  if (previousTimeoutId) {
+    clearTimeout(previousTimeoutId);
+  }
+
+  // Start a new 2-second timer for this product
+  const timeoutId = setTimeout(() => {
+    addedMessage.style.opacity = '0';
+  }, 2000);
+
+  addedMessageTimeouts[productId] = timeoutId;
+}

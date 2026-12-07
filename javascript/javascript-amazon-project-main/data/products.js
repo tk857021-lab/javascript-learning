@@ -656,5 +656,20 @@ const products = [
       "apparel",
       "mens"
     ]
+  },
+  {
+    id: "1",
+    image: "images/products/backpack.jpg",
+    name: "backpack",
+    rating: {
+      stars: 4.5,
+      count: 3157
+    },
+    priceCents: 2400,
+    keywords: [
+      "backpack",
+      "apparel",
+      "mens"
+    ]
   }
 ];
