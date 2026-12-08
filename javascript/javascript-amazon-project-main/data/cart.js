@@ -1,10 +1,19 @@
-export const cart=[];
+export const cart=[
+ {
+  productId:"e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+  quantity:1
+ },
+ {
+  productId:"15b6fc6f-327a-4ec4-896f-486349e85a3d",
+  quantity:1
+ }
+];
 
 
-export function addToCart(productId,productName,quantity){
+export function addToCart(productId,quantity){
         let matchingItem;
             cart.forEach((item) => {
-              if (productId === item.productId && productName === item.productName) {
+              if (productId === item.productId ) {
                 matchingItem = item;
               }
             });
@@ -14,7 +23,6 @@ export function addToCart(productId,productName,quantity){
             } else {
               cart.push({
                 productId,
-                productName,
                 quantity,
               });
             }
