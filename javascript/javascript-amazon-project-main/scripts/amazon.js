@@ -4,6 +4,10 @@ import {products} from "../data/products.js";
 
 import { formatCurrency } from "./utils/money.js";
 
+
+
+
+
 let productHTML = "";
 
 products.forEach((product) => {
@@ -54,8 +58,7 @@ products.forEach((product) => {
 
           <button class="add-to-cart-button button-primary js-add-to-cart-button" 
           data-product-id="${product.id}"
-          data-product-name="${product.name}"
-          onclick="showAddedMessage()">
+          onclick="showAddedMessage(productId)">
             Add to Cart
           </button>
         </div>`;
@@ -91,12 +94,14 @@ document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
     const select = document.querySelector(`.js-product-quantity-${productId}`);
     const quantity = Number(select.value);
 
-    addToCart(productId,productName,quantity);
+    addToCart(productId,quantity);
     
     updateCart(productId);
     
   });
 });
+
+
 
 const addedMessageTimeouts = {};
 
@@ -116,4 +121,4 @@ function showAddedMessage(productId) {
   }, 2000);
 
   addedMessageTimeouts[productId] = timeoutId;
-}
+};
