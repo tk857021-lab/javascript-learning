@@ -1,12 +1,6 @@
-import {cart,addToCart} from "../data/cart.js";
-
-import {products} from "../data/products.js";
-
+import { addToCart, calculateCartQuantity } from "../data/cart.js";
+import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
-
-
-
-
 
 let productHTML = "";
 
@@ -57,57 +51,25 @@ products.forEach((product) => {
           </div>
 
           <button class="add-to-cart-button button-primary js-add-to-cart-button" 
-          data-product-id="${product.id}"
-          onclick="showAddedMessage(productId)">
+          data-product-id="${product.id}">
             Add to Cart
           </button>
         </div>`;
 });
-console.log(productHTML);
 
 document.querySelector(".js-products-grid").innerHTML = productHTML;
 
-
-
-function updateCart(productId){
-let cartQuantity = 0;
-
-    cart.forEach((item) => {
-      cartQuantity += item.quantity;
-    });
-    
-    
-    document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
-   
-    showAddedMessage(productId); 
-    console.log(cart);
-    console.log(cartQuantity);
+function updateCartQuantity() {
+  document.querySelector(".js-cart-quantity").innerHTML = calculateCartQuantity();
 }
 
-
-document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
-  button.addEventListener("click", () => {
-    const productId = button.dataset.productId;
-    const productName = button.dataset.productName;
-
-    // read the selected quantity from this product's dropdown
-    const select = document.querySelector(`.js-product-quantity-${productId}`);
-    const quantity = Number(select.value);
-
-    addToCart(productId,quantity);
-    
-    updateCart(productId);
-    
-  });
-});
-
-
+updateCartQuantity(); // shows the correct count when the page loads
 
 const addedMessageTimeouts = {};
 
 function showAddedMessage(productId) {
   const addedMessage = document.querySelector(`.js-added-to-cart-${productId}`);
-  addedMessage.style.opacity = '1';
+  addedMessage.style.opacity = "1";
 
   // Cancel this product's previous timer if it is still running
   const previousTimeoutId = addedMessageTimeouts[productId];
@@ -117,8 +79,22 @@ function showAddedMessage(productId) {
 
   // Start a new 2-second timer for this product
   const timeoutId = setTimeout(() => {
-    addedMessage.style.opacity = '0';
+    addedMessage.style.opacity = "0";
   }, 2000);
 
   addedMessageTimeouts[productId] = timeoutId;
-};
+}
+
+document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    const productId = button.dataset.productId;
+
+    // read the selected quantity from this product's dropdown
+    const select = document.querySelector(`.js-product-quantity-${productId}`);
+    const quantity = Number(select.value);
+
+    addToCart(productId, quantity);
+    updateCartQuantity();
+    showAddedMessage(productId);
+  });
+});
