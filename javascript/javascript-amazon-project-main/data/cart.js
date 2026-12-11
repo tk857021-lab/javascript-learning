@@ -70,3 +70,19 @@ export function updateQuantity(productId, newQuantity) {
 
   saveToStorage();
 }
+
+export function updataDeliveryOption(productId, deliverOptionId){
+
+let matchingItem;
+
+  cart.forEach((cartItem) => {
+    if (productId === cartItem.productId) {
+      matchingItem = cartItem;
+    }
+  });
+
+  matchingItem.deliverOptionId=deliverOptionId;
+
+  saveToStorage();
+
+}
