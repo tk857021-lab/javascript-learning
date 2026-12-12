@@ -1,8 +1,9 @@
 import { cart, removefromcart, calculateCartQuantity, updateQuantity, updataDeliveryOption } from "../../data/cart.js";
-import { products ,getProduct} from "../../data/products.js";
+import { getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import dayjs  from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliverOptions ,getDeliverOption} from '../../data/deliverOption.js';
+import { deliverOptions, getDeliverOption } from '../../data/deliverOption.js';
+import { renderPaymentSummary } from "./paymentSummary.js";
 
 
 function deliverOptionHTML(matcingProduct, cartItem) {
@@ -74,6 +75,7 @@ function saveNewQuantity(productId) {
 
   updateCartQuantity();
   updatePaymentItems();
+  renderPaymentSummary();
 }
 
 
@@ -82,17 +84,14 @@ export function renderOrderSummary() {
 
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
-  
-   const matcingProduct = getProduct(productId);
 
+    const matcingProduct = getProduct(productId);
 
     if (!matcingProduct) return; // skip items that no longer exist
 
     const deliverOptionId = cartItem.deliverOptionId;
 
     const deliverOption = getDeliverOption(deliverOptionId);
-
-    
 
     const today = dayjs();
     const deliverDay = today.add(deliverOption.deliverDays, 'days');
@@ -163,6 +162,7 @@ export function renderOrderSummary() {
 
       updateCartQuantity();
       updatePaymentItems();
+      renderPaymentSummary();
     });
   });
 
@@ -197,6 +197,7 @@ export function renderOrderSummary() {
   });
 
   // Choose a delivery option: save it, then draw the page again
+  // (renderOrderSummary already updates the payment summary at its end)
   document.querySelectorAll('.js-delivery-option').forEach((element) => {
     element.addEventListener('click', () => {
       const { productId, deliverOptionId } = element.dataset;
@@ -204,4 +205,7 @@ export function renderOrderSummary() {
       renderOrderSummary();
     });
   });
+
+  // Last, so an error in the payment code can't stop the buttons above
+  renderPaymentSummary();
 }
