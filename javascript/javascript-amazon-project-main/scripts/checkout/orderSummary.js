@@ -1,8 +1,8 @@
 import { cart, removefromcart, calculateCartQuantity, updateQuantity, updataDeliveryOption } from "../../data/cart.js";
-import { products } from "../../data/products.js";
+import { products ,getProduct} from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import dayjs  from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliverOptions } from '../../data/deliverOption.js';
+import { deliverOptions ,getDeliverOption} from '../../data/deliverOption.js';
 
 
 function deliverOptionHTML(matcingProduct, cartItem) {
@@ -82,30 +82,17 @@ export function renderOrderSummary() {
 
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
+  
+   const matcingProduct = getProduct(productId);
 
-    let matcingProduct;
-
-    products.forEach((product) => {
-      if (product.id === productId) {
-        matcingProduct = product;
-      }
-    });
 
     if (!matcingProduct) return; // skip items that no longer exist
 
     const deliverOptionId = cartItem.deliverOptionId;
 
-    let deliverOption;
+    const deliverOption = getDeliverOption(deliverOptionId);
 
-    deliverOptions.forEach((option) => {
-      if (option.id === deliverOptionId) {
-        deliverOption = option;
-      }
-    });
-
-    if (!deliverOption) {
-      deliverOption = deliverOptions[0];   // fallback
-    }
+    
 
     const today = dayjs();
     const deliverDay = today.add(deliverOption.deliverDays, 'days');
