@@ -1,8 +1,7 @@
 import { cart, removefromcart, calculateCartQuantity, updateQuantity, updataDeliveryOption } from "../../data/cart.js";
 import { getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
-import dayjs  from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliverOptions, getDeliverOption } from '../../data/deliverOption.js';
+import { deliverOptions, getDeliverOption, calculateDeliveryDate } from '../../data/deliverOption.js';
 import { renderPaymentSummary } from "./paymentSummary.js";
 
 
@@ -10,9 +9,7 @@ function deliverOptionHTML(matcingProduct, cartItem) {
   let HTML = '';
 
   deliverOptions.forEach((deliverOption) => {
-    const today = dayjs();
-    const deliverDay = today.add(deliverOption.deliverDays, 'days');
-    const dateString = deliverDay.format('dddd, MMMM D');
+    const dateString = calculateDeliveryDate(deliverOption);
 
     const priceString = deliverOption.priceCent === 0
       ? 'FREE'
@@ -52,7 +49,7 @@ function updateCartQuantity() {
 function updatePaymentItems() {
   const element = document.querySelector('.js-payment-items');
   if (element) {
-    element.innerHTML = `<a href="amazon.html">Items (${calculateCartQuantity()}):</a>`;
+    element.innerHTML = `checkout (<a href="amazon.html"> Items (${calculateCartQuantity()})</a>):`;
   }
 }
 
@@ -93,9 +90,7 @@ export function renderOrderSummary() {
 
     const deliverOption = getDeliverOption(deliverOptionId);
 
-    const today = dayjs();
-    const deliverDay = today.add(deliverOption.deliverDays, 'days');
-    const dateString = deliverDay.format('dddd, MMMM D');
+    const dateString = calculateDeliveryDate(deliverOption);
 
     cartSummaryHTML += `<div class="cart-item-container
     js-cart-item-container-${productId}">
