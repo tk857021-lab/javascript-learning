@@ -39,17 +39,10 @@ function deliverOptionHTML(matcingProduct, cartItem) {
   return HTML;
 }
 
-function updateCartQuantity() {
-  const element = document.querySelector('.js-return-to-home-link');
-  if (element) {
-    element.innerHTML = `${calculateCartQuantity()} items`;
-  }
-}
-
 function updatePaymentItems() {
   const element = document.querySelector('.js-payment-items');
   if (element) {
-    element.innerHTML = `checkout (<a href="amazon.html"> Items (${calculateCartQuantity()})</a>):`;
+    element.innerHTML = `Checkout (<a class="return-to-home-link" href="amazon.html">${calculateCartQuantity()} items</a>)`;
   }
 }
 
@@ -70,7 +63,6 @@ function saveNewQuantity(productId) {
   const container = document.querySelector(`.js-cart-item-container-${productId}`);
   container.classList.remove('is-editing-quantity');
 
-  updateCartQuantity();
   updatePaymentItems();
   renderPaymentSummary();
 }
@@ -109,7 +101,7 @@ export function renderOrderSummary() {
         <div class="product-price">
           $${formatCurrency(matcingProduct.priceCents)}
         </div>
-        <div class="product-quantity">
+        <div class="product-quantity js-product-quantity-${matcingProduct.id}">
           <span>
             Quantity: <span class="quantity-label js-quantity-label-${matcingProduct.id}">${cartItem.quantity}</span>
           </span>
@@ -143,7 +135,6 @@ export function renderOrderSummary() {
 
   document.querySelector('.js-order-summary').innerHTML = cartSummaryHTML;
 
-  updateCartQuantity(); // correct count every time the page is drawn
   updatePaymentItems();
 
   // Delete
@@ -155,7 +146,6 @@ export function renderOrderSummary() {
       const container = document.querySelector(`.js-cart-item-container-${productId}`);
       container.remove();
 
-      updateCartQuantity();
       updatePaymentItems();
       renderPaymentSummary();
     });
