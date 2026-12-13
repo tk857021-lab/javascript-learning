@@ -1,5 +1,8 @@
 import { formatCurrency } from "../money.js"
 
+
+
+console.log('test suite formatCurrency');
 console.log('canvert cent into dollars');
 
 if (formatCurrency(2095) === '20.95'){
@@ -9,7 +12,7 @@ if (formatCurrency(2095) === '20.95'){
 }
 
 
-console.log('tast eage case of 0');
+console.log('test eage case of 0');
 
 if (formatCurrency(0) === '0.00'){
   console.log('pass')
@@ -24,7 +27,7 @@ if (formatCurrency(1111) === '11.11'){
   console.log('fail')
 }
 
-console.log('tast eage case of round .5');
+console.log('test eage case of round .5');
 
 if (formatCurrency(2000.5) === '20.01'){
   console.log('pass')
@@ -32,7 +35,7 @@ if (formatCurrency(2000.5) === '20.01'){
   console.log('fail')
 }
 
-console.log('tast eage case of round .4');
+console.log('test eage case of round .4');
 
 if (formatCurrency(2000.4) === '20.01'){
   console.log('pass')
