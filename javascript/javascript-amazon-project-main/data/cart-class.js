@@ -1,6 +1,6 @@
 class Cart {
-  cartItem = undefined;
-  localStorageKey = undefined;
+  cartItem;
+  localStorageKey;
 
   constructor(localStorageKey){
     this.localStorageKey= localStorageKey;
