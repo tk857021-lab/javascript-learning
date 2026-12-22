@@ -4,10 +4,10 @@ class Cart {
 
   constructor(localStorageKey){
     this.#localStorageKey= localStorageKey;
-    this.loadFormStorage();
+    this.#loadFormStorage();
   }
 
-  loadFormStorage() {
+  #loadFormStorage() {
     this.cartItem = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
     if (!this.cartItem) {
