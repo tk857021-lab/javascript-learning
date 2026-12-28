@@ -716,5 +716,3 @@ export const products = [
 ].map((productDetail)=>{
 return new Products(productDetail);
 });
-
-console.log(products)
