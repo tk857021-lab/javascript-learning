@@ -60,6 +60,31 @@ extraInfoHTML(){
 }
 }
 
+class Appliance extends Products{
+
+  
+    applianceInstructionsLink;
+    applianceWarrantyLink;
+
+constructor(productDetail){
+  super(productDetail);
+this.applianceInstructionsLink = productDetail.applianceInstructionsLink;
+this.applianceWarrantyLink= productDetail.applianceWarrantyLink;
+}
+
+
+extraInfoHTML(){
+  return `
+  <a href="${this.applianceInstructionsLink}" target="_blank">
+  Instructions
+  </a>
+  <a href="${this.applianceWarrantyLink}" target="_blank">
+  Warranty
+  </a>
+  `
+}
+}
+
 /*
 const date = new Date();
 console.log(date);
@@ -145,7 +170,10 @@ export const products = [
       "toaster",
       "kitchen",
       "appliances"
-    ]
+    ],
+    type: "appliance",
+    applianceInstructionsLink: "images/appliance-instructions.png",
+    applianceWarrantyLink:"images/appliance-warranty.png"
   },
   {
     id: "3ebe75dc-64d2-4137-8860-1f5a963e534b",
@@ -330,7 +358,10 @@ export const products = [
       "water boiler",
       "appliances",
       "kitchen"
-    ]
+    ],
+    type: "appliance",
+    applianceInstructionsLink: "images/appliance-instructions.png",
+    applianceWarrantyLink:"images/appliance-warranty.png"
   },
   {
     id: "6b07d4e7-f540-454e-8a1e-363f25dbae7d",
@@ -635,7 +666,10 @@ export const products = [
       "coffeemakers",
       "kitchen",
       "appliances"
-    ]
+    ],
+    type: "appliance",
+    applianceInstructionsLink: "images/appliance-instructions.png",
+    applianceWarrantyLink:"images/appliance-warranty.png"
   },
   {
     id: "02e3a47e-dd68-467e-9f71-8bf6f723fdae",
@@ -695,7 +729,10 @@ export const products = [
       "food blenders",
       "kitchen",
       "appliances"
-    ]
+    ],
+    type: "appliance",
+    applianceInstructionsLink: "images/appliance-instructions.png",
+    applianceWarrantyLink:"images/appliance-warranty.png"
   },
   {
     id: "36c64692-677f-4f58-b5ec-0dc2cf109e27",
@@ -762,5 +799,9 @@ export const products = [
 ].map((productDetail)=>{
   if(productDetail.type === 'clothing'){
     return new Clothing(productDetail) }
+
+  if(productDetail.type === 'appliance'){
+    return new Appliance(productDetail) } 
+     
 return new Products(productDetail);
 });
