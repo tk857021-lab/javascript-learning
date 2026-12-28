@@ -1,4 +1,4 @@
-import { cart, removefromcart, calculateCartQuantity, updateQuantity, updataDeliveryOption } from "../../data/cart.js";
+import { cart } from "../../data/cart-class.js";
 import { getProduct } from "../../data/products.js";
 import { formatCurrency } from "../utils/money.js";
 import { deliverOptions, getDeliverOption, calculateDeliveryDate } from '../../data/deliverOption.js';
@@ -42,7 +42,7 @@ function deliverOptionHTML(matcingProduct, cartItem) {
 function updatePaymentItems() {
   const element = document.querySelector('.js-payment-items');
   if (element) {
-    element.innerHTML = `Checkout (<a class="return-to-home-link" href="amazon.html">${calculateCartQuantity()} items</a>)`;
+    element.innerHTML = `Checkout (<a class="return-to-home-link" href="amazon.html">${cart.calculateCartQuantity()} items</a>)`;
   }
 }
 
@@ -56,7 +56,7 @@ function saveNewQuantity(productId) {
     return;
   }
 
-  updateQuantity(productId, newQuantity);
+  cart.updateQuantity(productId, newQuantity);
 
   document.querySelector(`.js-quantity-label-${productId}`).innerHTML = newQuantity;
 
@@ -71,7 +71,7 @@ function saveNewQuantity(productId) {
 export function renderOrderSummary() {
   let cartSummaryHTML = '';
 
-  cart.forEach((cartItem) => {
+  cart.cartItem.forEach((cartItem) => {
     const productId = cartItem.productId;
 
     const matcingProduct = getProduct(productId);
@@ -141,7 +141,7 @@ export function renderOrderSummary() {
   document.querySelectorAll('.js-delete-quantity-link').forEach((link) => {
     link.addEventListener('click', () => {
       const productId = link.dataset.productId;
-      removefromcart(productId);
+      cart.removefromcart(productId);
 
       const container = document.querySelector(`.js-cart-item-container-${productId}`);
       container.remove();
@@ -170,7 +170,7 @@ export function renderOrderSummary() {
   });
 
   // Pressing Enter inside the input also saves
-  cart.forEach((cartItem) => {
+  cart.cartItem.forEach((cartItem) => {
     const input = document.querySelector(`.js-quantity-input-${cartItem.productId}`);
     if (input) {
       input.addEventListener('keydown', (event) => {
@@ -186,7 +186,7 @@ export function renderOrderSummary() {
   document.querySelectorAll('.js-delivery-option').forEach((element) => {
     element.addEventListener('click', () => {
       const { productId, deliverOptionId } = element.dataset;
-      updataDeliveryOption(productId, deliverOptionId);
+      cart.updataDeliveryOption(productId, deliverOptionId);
       renderOrderSummary();
     });
   });

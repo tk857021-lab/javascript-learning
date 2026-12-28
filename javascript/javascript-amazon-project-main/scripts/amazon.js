@@ -1,4 +1,4 @@
-import { addToCart, calculateCartQuantity } from "../data/cart.js";
+import { cart } from "../data/cart-class.js";
 import { products } from "../data/products.js";
 import { formatCurrency } from "./utils/money.js";
 
@@ -60,7 +60,7 @@ products.forEach((product) => {
 document.querySelector(".js-products-grid").innerHTML = productHTML;
 
 function updateCartQuantity() {
-  document.querySelector(".js-cart-quantity").innerHTML = calculateCartQuantity();
+  document.querySelector(".js-cart-quantity").innerHTML = cart.calculateCartQuantity();
 }
 
 updateCartQuantity(); // shows the correct count when the page loads
@@ -93,7 +93,7 @@ document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
     const select = document.querySelector(`.js-product-quantity-${productId}`);
     const quantity = Number(select.value);
 
-    addToCart(productId, quantity);
+    cart.addToCart(productId, quantity);
     updateCartQuantity();
     showAddedMessage(productId);
   });

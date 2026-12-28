@@ -1,13 +1,13 @@
-class Cart {
+export class Cart {
   cartItem;
   #localStorageKey;
 
   constructor(localStorageKey){
-    this.#localStorageKey= localStorageKey;
-    this.#loadFormStorage();
+    this.#localStorageKey = localStorageKey;
+    this.loadFormStorage();
   }
 
-  #loadFormStorage() {
+  loadFormStorage() {
     this.cartItem = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
     if (!this.cartItem) {
@@ -91,16 +91,12 @@ class Cart {
       }
     });
 
+    if (!matchingItem) return;
+
     matchingItem.deliverOptionId = deliverOptionId;
 
     this.saveToStorage();
   }
 }
 
-const cart = new Cart('cart-oop');
-const busnissCart = new Cart('cart-business');
-
-console.log(cart);
-console.log(busnissCart);
-
-console.log(busnissCart instanceof Cart);
+export const cart = new Cart('cart');
